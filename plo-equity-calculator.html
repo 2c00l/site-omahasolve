@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLO Equity Calculator for 4, 5 and 6-Card Omaha · OmahaSolve</title>
+<meta name="description" content="Pot Limit Omaha equity for up to four hands of four, five or six cards, preflop or on any board. Exact enumeration, or the sample size stated.">
+<link rel="canonical" href="https://omahasolve.com/plo-equity-calculator">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OmahaSolve">
+<meta property="og:title" content="PLO Equity Calculator for 4, 5 and 6-Card Omaha">
+<meta property="og:description" content="Pot Limit Omaha equity for up to four hands of four, five or six cards, preflop or on any board. Exact enumeration, or the sample size stated.">
+<meta property="og:url" content="https://omahasolve.com/plo-equity-calculator">
+<meta property="og:image" content="/static/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PLO Equity Calculator for 4, 5 and 6-Card Omaha">
+<meta name="twitter:description" content="Pot Limit Omaha equity for up to four hands of four, five or six cards, preflop or on any board. Exact enumeration, or the sample size stated.">
+<meta name="twitter:image" content="/static/og.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1310" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;650;700;800&display=swap" media="print" onload="this.media='all';this.onload=null">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;650;700;800&display=swap"></noscript>
+<script>(function(){try{var t=localStorage.getItem("osCourseTheme");
+if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="stylesheet" href="/static/tools.css?v=1a3184">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "PLO equity calculator", "url": "https://omahasolve.com/plo-equity-calculator", "description": "Pot Limit Omaha equity for up to four hands of four, five or six cards, preflop or on any board.", "applicationCategory": "GameApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "OmahaSolve", "url": "https://omahasolve.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OmahaSolve", "item": "https://omahasolve.com/"}, {"@type": "ListItem", "position": 2, "name": "PLO equity calculator", "item": "https://omahasolve.com/plo-equity-calculator"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does the calculator work for five-card and six-card Omaha?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Choose 5 or 6 cards per hand and it applies the same rule as four-card Omaha: exactly two cards from the hand and exactly three from the board."}}, {"@type": "Question", "name": "Is the result exact?", "acceptedAnswer": {"@type": "Answer", "text": "Whenever every hand is known, yes: it deals every remaining board once, which covers every combination of hands and boards the form accepts. A hand entered as random is sampled instead, and the result states the number of deals and the standard error."}}, {"@type": "Question", "name": "How many hands can I compare?", "acceptedAnswer": {"@type": "Answer", "text": "Two to four, all with the same number of cards, before the flop or on a flop, turn or river."}}, {"@type": "Question", "name": "What does equity mean in PLO?", "acceptedAnswer": {"@type": "Answer", "text": "A hand's share of the pot if all the money went in now and the rest of the board was dealt, with split pots shared. The equities of all the hands add up to 100%."}}]}]</script>
+</head>
+<body data-tool="plo-equity-calculator">
+<header class="sitehead">
+  <div class="in">
+    <a href="/" class="brand">OMAHA<span>SOLVE</span></a>
+    <nav class="headnav" aria-label="Site">
+      <a class="hlink" href="/plo-starting-hands">Starting hands</a>
+      <a class="hlink" href="/plo-equity-calculator" aria-current="page">Equity calculator</a>
+      <a class="hlink" href="/course">Course</a>
+      <a class="hlink solid" href="/course">Open the trainer</a>
+      <button id="theme-toggle" type="button" aria-label="Switch between light and dark" title="Light or dark">&#9789;</button>
+    </nav>
+  </div>
+</header>
+<main>
+
+<p class="crumb"><a href="/">OmahaSolve</a> · Tools</p>
+<h1>PLO equity calculator</h1>
+<p class="lede">Equity for up to four Pot Limit Omaha hands of four, five or six cards, before
+the flop or on any flop, turn or river. With every hand known it deals every possible board,
+so the answer is exact.</p>
+
+<section class="tool" id="calc" aria-labelledby="calc-h">
+  <h2 class="toolh" id="calc-h">Equity calculator</h2>
+  <p class="toolsub">Type the cards or tap them below; a tapped card goes into the highlighted box.</p>
+  <div class="seg" role="group" aria-label="Cards per hand" id="eq-game">
+    <button type="button" class="ghost sel" data-n="4" aria-pressed="true">PLO, 4 cards</button>
+    <button type="button" class="ghost" data-n="5" aria-pressed="false">PLO5, 5 cards</button>
+    <button type="button" class="ghost" data-n="6" aria-pressed="false">PLO6, 6 cards</button>
+  </div>
+  <form id="eq-form" autocomplete="off">
+    <div class="players" id="eq-players">
+    <div class="player" data-i="0">
+      <div class="ptitle"><label for="eq-h0">Hand 1</label>
+        <span><button type="button" data-act="random">Random hand</button>
+        <button type="button" data-act="remove" aria-label="Remove hand 1">Remove</button></span></div>
+      <input id="eq-h0" class="cards" name="h" value="As Ah Ks Kh" placeholder="As Ah Ks Kh"
+             spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="24">
+      <div class="preview"></div>
+    </div>
+    <div class="player" data-i="1">
+      <div class="ptitle"><label for="eq-h1">Hand 2</label>
+        <span><button type="button" data-act="random">Random hand</button>
+        <button type="button" data-act="remove" aria-label="Remove hand 2">Remove</button></span></div>
+      <input id="eq-h1" class="cards" name="h" value="Jd Td 9c 8c" placeholder="As Ah Ks Kh"
+             spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="24">
+      <div class="preview"></div>
+    </div>
+    </div>
+    <div class="row" style="margin-bottom:10px">
+      <button type="button" class="ghost" id="eq-add">Add a hand</button>
+    </div>
+    <div class="boardbox" id="eq-boardbox">
+      <div class="ptitle" style="font:650 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:7px">
+        <label for="eq-board">Board, optional</label></div>
+      <input id="eq-board" class="cards" placeholder="e.g. Kh 7h 2c"
+             spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="14">
+      <div class="preview"></div>
+    </div>
+    <div class="picker" id="eq-picker" role="group" aria-label="Pick a card"></div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn" type="submit" id="eq-go">Calculate</button>
+      <button type="button" class="ghost" id="eq-clear">Clear</button>
+    </div>
+  </form>
+  <div class="result" id="eq-result" aria-live="polite"><div class="eqrows"><div class="eqrow"><span class="hand"><span class="pc s sm" data-rank="A" data-pip="♠" role="img" aria-label="Ace of spades"></span><span class="pc h sm" data-rank="A" data-pip="♥" role="img" aria-label="Ace of hearts"></span><span class="pc s sm" data-rank="K" data-pip="♠" role="img" aria-label="King of spades"></span><span class="pc h sm" data-rank="K" data-pip="♥" role="img" aria-label="King of hearts"></span></span><span></span><div><div class="eq">61.48%</div><div class="wt">win 61.48% · tie 0.01%</div></div><div class="bar"><i style="width:61.48%"></i></div></div><div class="eqrow"><span class="hand"><span class="pc d sm" data-rank="J" data-pip="♦" role="img" aria-label="Jack of diamonds"></span><span class="pc d sm" data-rank="T" data-pip="♦" role="img" aria-label="Ten of diamonds"></span><span class="pc c sm" data-rank="9" data-pip="♣" role="img" aria-label="Nine of clubs"></span><span class="pc c sm" data-rank="8" data-pip="♣" role="img" aria-label="Eight of clubs"></span></span><span></span><div><div class="eq">38.52%</div><div class="wt">win 38.51% · tie 0.01%</div></div><div class="bar"><i style="width:38.52%"></i></div></div></div><p class="fine">Exact: every one of the 1,086,008 possible boards dealt once.</p></div>
+  <noscript><p class="note">The calculator needs JavaScript. The worked examples below were
+  computed by it.</p></noscript>
+</section>
+
+<h2>How to read the result</h2>
+<p><b>Equity</b> is a hand's share of the pot if all the money went in now and the rest of the
+board was dealt: a win counts as the whole pot and a split as a share of it, so the equities of
+all the hands add up to 100%. <b>Win</b> is how often the hand takes the pot alone and
+<b>tie</b> how often it splits. A hand at 60% collects 60% of the pot on average over every way
+the board can run. That is exactly what it is worth after an all-in, and only a starting point
+before one, when players can still fold.</p>
+
+<h2>Exact, or sampled with the sample size shown</h2>
+<p>With every hand known, the calculator deals every remaining board once: 820
+runouts for two four-card hands on a flop, 40 on a turn, and
+1,086,008 boards before the flop. There is no sampling error, and that covers every
+combination the form accepts, up to four six-card hands. A hand entered as <b>random</b> is
+different: the calculator deals random hands and boards, up to 300,000 deals depending on
+how many cards are involved, and prints the number of deals and the standard error beside the
+result. Every request is capped, so one calculation cannot slow the trainer that runs on the
+same server.</p>
+
+<h2>Why PLO equities run so close</h2>
+<p>Each four-card hand holds six two-card combinations, and every one of them can connect with
+the board, so most flops give most hands something. Big preflop edges barely exist as a result.
+The strongest four-card hand on our engine, aces and tens double-suited, measures 71.5%
+against a random hand, and 88.1% of all 270,725 starting hands measure
+between 40% and 60%. In hold'em, aces beat kings about 82 to 18; in Omaha, double-suited aces
+against double-suited kings with the same side cards is 67.2 to 32.8.
+The <a href="/plo-starting-hands">PLO starting hands</a> page ranks all of them.</p>
+<p>More players shrink every share, and more cards per hand pull the numbers closer still. The worked
+examples below were all computed by this calculator, with the same settings it uses for you.</p>
+
+<h2>Worked examples</h2>
+<div class="worked"><div class="who"><div><small>Hand 1</small><span class="hand"><span class="pc s sm" data-rank="A" data-pip="♠" role="img" aria-label="Ace of spades"></span><span class="pc h sm" data-rank="A" data-pip="♥" role="img" aria-label="Ace of hearts"></span><span class="pc s sm" data-rank="K" data-pip="♠" role="img" aria-label="King of spades"></span><span class="pc h sm" data-rank="K" data-pip="♥" role="img" aria-label="King of hearts"></span></span><span class="note">70.68%</span></div><div><small>Hand 2</small><span>Random hand</span><span class="note">29.32%</span></div></div><p>Aces and kings double-suited against one random hand: 70.7%. The random hand is dealt fresh on every deal, so this one is sampled. <span class="note">Sampled: 300,032 random deals, standard error at most 0.09 points.</span> <a href="/plo-equity-calculator?h=AsAhKsKh,random#calc">Load it in the calculator</a></p></div>
+<div class="worked"><div class="who"><div><small>Hand 1</small><span class="hand"><span class="pc s sm" data-rank="A" data-pip="♠" role="img" aria-label="Ace of spades"></span><span class="pc h sm" data-rank="A" data-pip="♥" role="img" aria-label="Ace of hearts"></span><span class="pc s sm" data-rank="K" data-pip="♠" role="img" aria-label="King of spades"></span><span class="pc h sm" data-rank="K" data-pip="♥" role="img" aria-label="King of hearts"></span></span><span class="note">42.63%</span></div><div><small>Hand 2</small><span class="hand"><span class="pc d sm" data-rank="Q" data-pip="♦" role="img" aria-label="Queen of diamonds"></span><span class="pc d sm" data-rank="J" data-pip="♦" role="img" aria-label="Jack of diamonds"></span><span class="pc c sm" data-rank="T" data-pip="♣" role="img" aria-label="Ten of clubs"></span><span class="pc c sm" data-rank="9" data-pip="♣" role="img" aria-label="Nine of clubs"></span></span><span class="note">33.87%</span></div><div><small>Hand 3</small><span class="hand"><span class="pc h sm" data-rank="8" data-pip="♥" role="img" aria-label="Eight of hearts"></span><span class="pc h sm" data-rank="7" data-pip="♥" role="img" aria-label="Seven of hearts"></span><span class="pc d sm" data-rank="6" data-pip="♦" role="img" aria-label="Six of diamonds"></span><span class="pc d sm" data-rank="5" data-pip="♦" role="img" aria-label="Five of diamonds"></span></span><span class="note">23.50%</span></div></div><p>Three-handed before the flop, aces and kings double-suited take 42.6% of the pot. Still the favourite, and well short of half against two connected, double-suited hands. <span class="note">Exact: every one of the 658,008 possible boards dealt once.</span> <a href="/plo-equity-calculator?h=AsAhKsKh,QdJdTc9c,8h7h6d5d#calc">Load it in the calculator</a></p></div>
+<div class="worked"><div class="who"><div><small>Hand 1</small><span class="hand"><span class="pc s sm" data-rank="A" data-pip="♠" role="img" aria-label="Ace of spades"></span><span class="pc h sm" data-rank="A" data-pip="♥" role="img" aria-label="Ace of hearts"></span><span class="pc d sm" data-rank="K" data-pip="♦" role="img" aria-label="King of diamonds"></span><span class="pc d sm" data-rank="Q" data-pip="♦" role="img" aria-label="Queen of diamonds"></span></span><span class="note">23.90%</span></div><div><small>Hand 2</small><span class="hand"><span class="pc c sm" data-rank="J" data-pip="♣" role="img" aria-label="Jack of clubs"></span><span class="pc c sm" data-rank="T" data-pip="♣" role="img" aria-label="Ten of clubs"></span><span class="pc s sm" data-rank="9" data-pip="♠" role="img" aria-label="Nine of spades"></span><span class="pc s sm" data-rank="8" data-pip="♠" role="img" aria-label="Eight of spades"></span></span><span class="note">76.10%</span></div><div><small>Board</small><span class="hand"><span class="pc d sm" data-rank="9" data-pip="♦" role="img" aria-label="Nine of diamonds"></span><span class="pc h sm" data-rank="8" data-pip="♥" role="img" aria-label="Eight of hearts"></span><span class="pc c sm" data-rank="2" data-pip="♣" role="img" aria-label="Two of clubs"></span></span></div></div><p>The rundown flops two pair and a straight draw, and the aces, still an overpair, are down to 23.9%. <span class="note">Exact: every one of the 820 possible runouts dealt once.</span> <a href="/plo-equity-calculator?h=AsAhKdQd,JcTc9s8s&amp;b=9d8h2c#calc">Load it in the calculator</a></p></div>
+<div class="worked"><div class="who"><div><small>Hand 1</small><span class="hand"><span class="pc s sm" data-rank="A" data-pip="♠" role="img" aria-label="Ace of spades"></span><span class="pc h sm" data-rank="A" data-pip="♥" role="img" aria-label="Ace of hearts"></span><span class="pc d sm" data-rank="K" data-pip="♦" role="img" aria-label="King of diamonds"></span><span class="pc d sm" data-rank="Q" data-pip="♦" role="img" aria-label="Queen of diamonds"></span></span><span class="note">70.00%</span></div><div><small>Hand 2</small><span class="hand"><span class="pc c sm" data-rank="J" data-pip="♣" role="img" aria-label="Jack of clubs"></span><span class="pc c sm" data-rank="T" data-pip="♣" role="img" aria-label="Ten of clubs"></span><span class="pc s sm" data-rank="9" data-pip="♠" role="img" aria-label="Nine of spades"></span><span class="pc s sm" data-rank="8" data-pip="♠" role="img" aria-label="Eight of spades"></span></span><span class="note">30.00%</span></div><div><small>Board</small><span class="hand"><span class="pc d sm" data-rank="9" data-pip="♦" role="img" aria-label="Nine of diamonds"></span><span class="pc h sm" data-rank="8" data-pip="♥" role="img" aria-label="Eight of hearts"></span><span class="pc c sm" data-rank="2" data-pip="♣" role="img" aria-label="Two of clubs"></span><span class="pc c sm" data-rank="A" data-pip="♣" role="img" aria-label="Ace of clubs"></span></span></div></div><p>Turn the ace of clubs and the aces make top set: 70.0%. The rundown still wins 12 of the 40 rivers: the four sevens and three queens make its straight, and five more clubs make it a flush. <span class="note">Exact: every one of the 40 possible runouts dealt once.</span> <a href="/plo-equity-calculator?h=AsAhKdQd,JcTc9s8s&amp;b=9d8h2cAc#calc">Load it in the calculator</a></p></div>
+<div class="worked"><div class="who"><div><small>Hand 1</small><span class="hand"><span class="pc s sm" data-rank="A" data-pip="♠" role="img" aria-label="Ace of spades"></span><span class="pc d sm" data-rank="A" data-pip="♦" role="img" aria-label="Ace of diamonds"></span><span class="pc s sm" data-rank="K" data-pip="♠" role="img" aria-label="King of spades"></span><span class="pc d sm" data-rank="Q" data-pip="♦" role="img" aria-label="Queen of diamonds"></span><span class="pc h sm" data-rank="J" data-pip="♥" role="img" aria-label="Jack of hearts"></span></span><span class="note">53.98%</span></div><div><small>Hand 2</small><span class="hand"><span class="pc h sm" data-rank="9" data-pip="♥" role="img" aria-label="Nine of hearts"></span><span class="pc h sm" data-rank="8" data-pip="♥" role="img" aria-label="Eight of hearts"></span><span class="pc c sm" data-rank="7" data-pip="♣" role="img" aria-label="Seven of clubs"></span><span class="pc c sm" data-rank="6" data-pip="♣" role="img" aria-label="Six of clubs"></span><span class="pc d sm" data-rank="5" data-pip="♦" role="img" aria-label="Five of diamonds"></span></span><span class="note">46.02%</span></div></div><p>Five-card Omaha, aces with K-Q-J against a nine-high rundown: 54.0 to 46.0. <span class="note">Exact: every one of the 850,668 possible boards dealt once.</span> <a href="/plo-equity-calculator?h=AsAdKsQdJh,9h8h7c6c5d#calc">Load it in the calculator</a></p></div>
+<div class="worked"><div class="who"><div><small>Hand 1</small><span class="hand"><span class="pc s sm" data-rank="A" data-pip="♠" role="img" aria-label="Ace of spades"></span><span class="pc d sm" data-rank="A" data-pip="♦" role="img" aria-label="Ace of diamonds"></span><span class="pc s sm" data-rank="K" data-pip="♠" role="img" aria-label="King of spades"></span><span class="pc d sm" data-rank="Q" data-pip="♦" role="img" aria-label="Queen of diamonds"></span><span class="pc h sm" data-rank="J" data-pip="♥" role="img" aria-label="Jack of hearts"></span><span class="pc c sm" data-rank="T" data-pip="♣" role="img" aria-label="Ten of clubs"></span></span><span class="note">51.94%</span></div><div><small>Hand 2</small><span class="hand"><span class="pc h sm" data-rank="9" data-pip="♥" role="img" aria-label="Nine of hearts"></span><span class="pc h sm" data-rank="8" data-pip="♥" role="img" aria-label="Eight of hearts"></span><span class="pc c sm" data-rank="7" data-pip="♣" role="img" aria-label="Seven of clubs"></span><span class="pc c sm" data-rank="6" data-pip="♣" role="img" aria-label="Six of clubs"></span><span class="pc d sm" data-rank="5" data-pip="♦" role="img" aria-label="Five of diamonds"></span><span class="pc d sm" data-rank="4" data-pip="♦" role="img" aria-label="Four of diamonds"></span></span><span class="note">48.06%</span></div></div><p>The same idea with six cards: 51.9 to 48.1. Every extra card gives the underdog more ways to connect. <span class="note">Exact: every one of the 658,008 possible boards dealt once.</span> <a href="/plo-equity-calculator?h=AsAdKsQdJhTc,9h8h7c6c5d4d#calc">Load it in the calculator</a></p></div>
+
+<p>The course covers what to do with these numbers: <a href="/course/equities-run-close">why
+equities run close</a>, <a href="/course/counting-outs">counting outs in Omaha</a> and
+<a href="/course/equity-is-not-money">why equity is not money</a>. Five-card and six-card
+starting hands are measured on the same engine on the <a href="/course">PLO5</a>
+and <a href="/course">PLO6</a> pages, and the <a href="/course">trainer</a> grades
+your decisions in real hands.</p>
+
+<section class="faq"><h2>Questions</h2><h3>Does the calculator work for five-card and six-card Omaha?</h3><p>Yes. Choose 5 or 6 cards per hand and it applies the same rule as four-card Omaha: exactly two cards from the hand and exactly three from the board.</p><h3>Is the result exact?</h3><p>Whenever every hand is known, yes: it deals every remaining board once, which covers every combination of hands and boards the form accepts. A hand entered as random is sampled instead, and the result states the number of deals and the standard error.</p><h3>How many hands can I compare?</h3><p>Two to four, all with the same number of cards, before the flop or on a flop, turn or river.</p><h3>What does equity mean in PLO?</h3><p>A hand's share of the pot if all the money went in now and the rest of the board was dealt, with split pots shared. The equities of all the hands add up to 100%.</p></section>
+<p class="note" style="margin-top:28px">Engine: our own Omaha evaluator (two cards from the hand,
+three from the board), checked against our solver's five-card evaluator on all 2,598,960
+five-card hands.
+Sampled results use a fixed seed, so the same question always gets the same answer.</p>
+
+</main>
+<footer class="sitefoot"><div class="in">
+  <a href="/plo-starting-hands">PLO starting hands</a> &middot;
+  <a href="/plo-equity-calculator">PLO equity calculator</a> &middot;
+  <a href="/course">PLO5 preflop ranges</a> &middot;
+  <a href="/course">PLO6 preflop ranges</a> &middot;
+  <a href="/course">PLO trainer</a> &middot;
+  <a href="/course">PLO solver</a> &middot;
+  <a href="/course">PLO course</a> &middot;
+  <a href="/course">Training guide</a> &middot;
+  <a href="/support">Support</a> &middot;
+  <a href="/terms">Terms</a> &middot;
+  <a href="/privacy">Privacy</a>
+</div></footer>
+<script src="/static/equity-local.js"></script>
+<script src="/static/tools.js?v=1a3184" defer></script>
+<script defer src="/static/monetise.js"></script>
+</body>
+</html>
