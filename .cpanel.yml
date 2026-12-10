@@ -1,0 +1,5 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/lv7tce6y93i1/public_html/omahasolve.com/
+    - /bin/cp -R * .htaccess $DEPLOYPATH
