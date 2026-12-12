@@ -1,98 +1,54 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy Policy · OmahaSolve</title>
-<meta name="description" content="OmahaSolve privacy policy: optional Google sign-in, payments by Stripe or Google Play, Reddit ad measurement, and what we store.">
+<title>Privacy policy · OmahaSolve</title>
+<meta name="description" content="How OmahaSolve handles your data: no accounts, no tracking, progress kept in your own browser.">
 <link rel="canonical" href="https://omahasolve.com/privacy">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Privacy policy">
+<meta property="og:description" content="How OmahaSolve handles your data: no accounts, no tracking, progress kept in your own browser.">
+<meta property="og:url" content="https://omahasolve.com/privacy">
+<meta property="og:image" content="https://omahasolve.com/static/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="/static/favicon-96.png" sizes="96x96" type="image/png">
 <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+
 <style>
-  body{max-width:70ch;margin:0 auto;padding:32px 20px;background:#0b1118;
-    color:#e9eef5;font:16px/1.65 -apple-system,Segoe UI,Roboto,sans-serif}
-  h1,h2{line-height:1.25} a{color:#4cc2ff} .muted{color:#9db0c3}
+:root{--paper:#f6f3ec;--surface:#fffdf9;--ink:#15191c;--muted:#6b7680;--line:#e2dcd0;--felt:#0e5c41;--felt-ink:#0a4831;--felt-wash:#e6f1ec}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.65 Inter,system-ui,sans-serif}
+a{color:var(--felt)}.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.logo{font:700 21px Fraunces,Georgia,serif;color:var(--ink);text-decoration:none;display:flex;gap:9px;align-items:center}.logo img{width:28px;height:28px}
+nav a{margin-left:18px;text-decoration:none;color:var(--ink);font-weight:500}
+.crumbs{font-size:14px;color:var(--muted)}.crumbs a{color:var(--muted)}
+h1{font:700 clamp(30px,4.4vw,44px)/1.12 Fraunces,Georgia,serif;margin:10px 0 16px}
+h2{font:700 26px/1.25 Fraunces,Georgia,serif;margin:36px 0 10px}h3{font:600 19px/1.35 Fraunces,Georgia,serif;margin:22px 0 6px}
+code{background:var(--felt-wash);padding:1px 5px;border-radius:4px;font-size:.92em}
+.tscroll{overflow-x:auto;margin:16px 0;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{background:#efeadf;font-weight:600}
+.g-always{background:#0e5c41;color:#fff;font-weight:600}.g-raise{background:#7fbf9f}.g-call{background:#f1d58a}.g-fold{background:#efe9e2;color:#8a8f94}
+.toc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 20px;margin:20px 0}.toc ol{margin:6px 0 0;padding-left:20px}
+ul li,ol li{margin:5px 0}h2[id]{scroll-margin-top:16px}
+.next{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:36px 0}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:24px 0 40px;color:var(--muted);font-size:14px}footer a{color:var(--muted);margin-right:16px}
 </style>
 </head>
 <body>
-<h1>Privacy Policy</h1>
-<p class="muted">OmahaSolve (omahasolve.com), last updated 29 September 2026.</p>
-
-<h2>What OmahaSolve is</h2>
-<p>OmahaSolve is an educational poker training tool. It deals simulated
-Pot Limit Omaha hands and grades your decisions against solver output.
-There is no real-money play, no wagering, no prizes and no way to deposit
-or win anything.</p>
-
-<h2>Accounts and sign-in</h2>
-<p>You can use the site without an account: your training history is then
-stored against a random device identifier generated in your browser, which
-is not linked to your name or email. Signing in is optional and uses Google.
-If you sign in, Google's sign-in script loads from accounts.google.com and
-we store the name and email address Google shares with us, to identify
-your account and carry your history across devices. We never see or store
-a password, and we never post anything anywhere on your behalf.</p>
-
-<h2>Payments</h2>
-<p>On the website, subscriptions and the one-off course purchase are
-processed by Stripe. Your card details go directly to Stripe and never touch
-our servers; we store your plan, its status and end date, and your Stripe
-customer reference. Stripe's handling of your data is described in their own
-privacy policy at stripe.com/privacy. Receipts and billing management are
-provided by Stripe. In the Android app, purchases go through Google Play
-billing: we receive and store the purchase token Google Play issues, to
-check the subscription with Google, and never any card details.</p>
-
-<h2>What we collect</h2>
-<ul>
-  <li><b>Training history.</b> The hands you play and the grades you
-  receive, stored against your device identifier, or against your account
-  once you sign in, so your stats and review history work.</li>
-  <li><b>Account details.</b> Only if you sign in: your name and email
-  address from Google, and the billing details described above.</li>
-  <li><b>Where you came from.</b> The first time a device visits, we record
-  one word for the kind of site that sent it (for example "reddit" or
-  "google"), never the full address or a search query.</li>
-  <li><b>Server logs.</b> Standard technical logs (IP address, request
-  time) are kept briefly for abuse prevention and rate limiting.</li>
-</ul>
-
-<h2>Advertising measurement (Reddit)</h2>
-<p>We advertise on Reddit and measure whether those ads work with Reddit's
-Conversions API, sent from our server. There is no Reddit pixel or other
-advertising script on our pages. When you sign in, and when you complete a
-purchase, our server tells Reddit that the event happened. That report
-includes your email address in hashed (SHA-256) form, your IP address and
-browser user agent, the Reddit click identifier if you arrived from a Reddit
-ad, and for a purchase its amount and currency. Reddit uses this to match
-the event to an ad click; its handling is described in Reddit's privacy
-policy at reddit.com/policies/privacy-policy.</p>
-
-<h2>What we do not do</h2>
-<ul>
-  <li>No advertising on the site, and no advertising scripts or pixels on
-  our pages.</li>
-  <li>No sale of your data. It goes to the services named on this page
-  (Google, Stripe, Google Play, Reddit) only for the purposes described.</li>
-  <li>No cross-site tracking cookies.</li>
-</ul>
-
-<h2>Data retention and deletion</h2>
-<p>Training history lives against your device identifier, or your account
-if you sign in. Clearing your browser storage (or reinstalling the app)
-detaches an anonymous device from its history permanently. To request
-deletion of your account or server-side history, contact us at the address
-below.</p>
-
-<h2>Children</h2>
-<p>OmahaSolve is a poker-themed educational tool and is not directed at
-children. The app carries the stores' simulated-gambling age rating.</p>
-
-<h2>Contact</h2>
-<p>Questions or deletion requests: <a href="mailto:omahasolve-support@googlegroups.com">omahasolve-support@googlegroups.com</a></p>
-
-<p class="muted"><a href="/">← back to the trainer</a></p>
+<div class="wrap">
+<header class="top"><a class="logo" href="/"><img src="/static/icon.svg" alt="">OmahaSolve</a>
+<nav><a href="/course">PLO course</a><a href="/plo-equity-calculator">Equity calculator</a></nav></header>
+<p class="crumbs"><a href="/">Home</a> › Privacy</p>
+<main>
+<h1>Privacy policy</h1><p>OmahaSolve (omahasolve.com), last updated 12 December 2026.</p><h2>The short version</h2><p>OmahaSolve is a free Pot Limit Omaha study site. There are no accounts, no sign-in, no payments, no adverts and no tracking or analytics scripts. We do not collect your name, email or any other personal details through the site.</p><h2>What stays in your browser</h2><p>Your lesson progress, quiz results and light or dark theme are saved in your own browser's local storage, so you can pick up where you left off. That data never leaves your device and we cannot see it. Clearing your browser data removes it.</p><h2>Calculators</h2><p>The calculators run entirely in your browser. The hands and boards you enter are not sent to us.</p><h2>Fonts</h2><p>Pages load their typefaces from Google Fonts (fonts.googleapis.com and fonts.gstatic.com), so your browser contacts Google to fetch them, and Google receives your IP address as part of that request. Google's handling of it is described at policies.google.com/privacy.</p><h2>Hosting logs</h2><p>Our web host keeps standard server logs (such as IP address, page requested and time) for security and to keep the site running. We do not use them to identify or profile visitors.</p><h2>Cookies</h2><p>The site sets no cookies of its own and uses no advertising or analytics cookies.</p><h2>Purchases made before 10 December 2026</h2><p>Until 10 December 2026 OmahaSolve sold subscriptions and a course purchase, with optional Google sign-in. Those features have closed. If you bought anything before then, email <a href="mailto:omahasolve-support@googlegroups.com">omahasolve-support@googlegroups.com</a> about your subscription, a cancellation or your account data, and we will deal with it.</p><h2>Your rights and contact</h2><p>You have rights over your personal data under UK data protection law, including access and deletion. For any privacy question, email <a href="mailto:omahasolve-support@googlegroups.com">omahasolve-support@googlegroups.com</a>. If you are unhappy with our answer you can complain to the Information Commissioner's Office (ico.org.uk).</p>
+</main>
+<footer><a href="/course">Course</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/support">Contact</a>
+<p>&copy; OmahaSolve. Poker training for education. Play responsibly; 18+ only where gambling is legal.</p></footer>
+</div>
 </body>
 </html>
