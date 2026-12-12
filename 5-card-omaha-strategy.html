@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5-Card Omaha Strategy: The Complete PLO5 Guide · OmahaSolve</title>
+<meta name="description" content="5-card Omaha (PLO5) strategy from exact counts: which starting hands rise and fall, opening ranges by seat, and why second-best hands cost more.">
+<link rel="canonical" href="https://omahasolve.com/5-card-omaha-strategy">
+<meta property="og:type" content="article">
+<meta property="og:title" content="5-Card Omaha Strategy: The Complete PLO5 Guide">
+<meta property="og:description" content="5-card Omaha (PLO5) strategy from exact counts: which starting hands rise and fall, opening ranges by seat, and why second-best hands cost more.">
+<meta property="og:url" content="https://omahasolve.com/5-card-omaha-strategy">
+<meta property="og:image" content="https://omahasolve.com/static/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "5-Card Omaha Strategy: The Complete PLO5 Guide", "description": "5-card Omaha (PLO5) strategy from exact counts: which starting hands rise and fall, opening ranges by seat, and why second-best hands cost more.", "url": "https://omahasolve.com/5-card-omaha-strategy", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "inLanguage": "en-GB", "image": "https://omahasolve.com/static/og.png", "author": {"@type": "Organization", "name": "OmahaSolve", "url": "https://omahasolve.com/"}, "publisher": {"@type": "Organization", "name": "OmahaSolve", "url": "https://omahasolve.com/", "logo": {"@type": "ImageObject", "url": "https://omahasolve.com/static/apple-touch-icon.png"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OmahaSolve", "item": "https://omahasolve.com/"}, {"@type": "ListItem", "position": 2, "name": "5-card Omaha strategy", "item": "https://omahasolve.com/5-card-omaha-strategy"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should you play tighter in 5-card Omaha?", "acceptedAnswer": {"@type": "Answer", "text": "Not across the board. Open about the same share of hands from each seat as in four-card Omaha, but change which hands they are. Pair-based hands lose five to six and a half points of equity and connected hands only about 1.2, so connected hands move up the ranking and big pairs move down."}}, {"@type": "Question", "name": "How often are you dealt aces in PLO5?", "acceptedAnswer": {"@type": "Answer", "text": "4.168% of five-card hands contain a pair of aces, about one hand in 24. In four-card Omaha it is 2.571%, about one in 39."}}, {"@type": "Question", "name": "Is two pair good in 5-card Omaha?", "acceptedAnswer": {"@type": "Answer", "text": "Rarely on a connected board. On Js 9h 8s, 39.7% of five-card hands already have two pair or better, so two pair there is closer to the baseline than to a strong hand."}}, {"@type": "Question", "name": "How many cards do you use in PLO5?", "acceptedAnswer": {"@type": "Answer", "text": "Exactly two of your five hole cards and exactly three from the board, the same rule as in every form of Omaha."}}, {"@type": "Question", "name": "Are PLO5 preflop charts solved?", "acceptedAnswer": {"@type": "Answer", "text": "Ours are not, and we say so. The equities are measured on our own evaluator, and the share opened from each seat is carried across from the solved four-card game. That is an assumption to argue with, and the chart page explains it."}}]}</script>
+<style>
+:root{--paper:#f6f3ec;--surface:#fffdf9;--ink:#15191c;--muted:#6b7680;--line:#e2dcd0;--felt:#0e5c41;--felt-ink:#0a4831;--felt-wash:#e6f1ec}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.65 Inter,system-ui,sans-serif}
+a{color:var(--felt)}.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.logo{font:700 21px Fraunces,Georgia,serif;color:var(--ink);text-decoration:none;display:flex;gap:9px;align-items:center}.logo img{width:28px;height:28px}
+nav a{margin-left:18px;text-decoration:none;color:var(--ink);font-weight:500}
+.crumbs{font-size:14px;color:var(--muted)}.crumbs a{color:var(--muted)}
+h1{font:700 clamp(30px,4.4vw,44px)/1.12 Fraunces,Georgia,serif;margin:10px 0 16px}
+h2{font:700 26px/1.25 Fraunces,Georgia,serif;margin:36px 0 10px}h3{font:600 19px/1.35 Fraunces,Georgia,serif;margin:22px 0 6px}
+code{background:var(--felt-wash);padding:1px 5px;border-radius:4px;font-size:.92em}
+.tscroll{overflow-x:auto;margin:16px 0;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{background:#efeadf;font-weight:600}
+.g-always{background:#0e5c41;color:#fff;font-weight:600}.g-raise{background:#7fbf9f}.g-call{background:#f1d58a}.g-fold{background:#efe9e2;color:#8a8f94}
+.toc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 20px;margin:20px 0}.toc ol{margin:6px 0 0;padding-left:20px}
+ul li,ol li{margin:5px 0}h2[id]{scroll-margin-top:16px}
+.next{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:36px 0}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:24px 0 40px;color:var(--muted);font-size:14px}footer a{color:var(--muted);margin-right:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="logo" href="/"><img src="/static/icon.svg" alt="">OmahaSolve</a>
+<nav><a href="/course">Course</a><a href="/plo-equity-calculator">PLO equity calculator</a></nav></header>
+<p class="crumbs"><a href="/">Home</a> › 5-card Omaha strategy</p>
+<main>
+<h1>5-Card Omaha Strategy: the complete PLO5 guide</h1>
+<p>Five-card Omaha is the fastest-growing form of Omaha, and most players sit down in it assuming their four-card knowledge transfers. Almost all of it does, which is exactly why the part that does not is so expensive. This guide sorts one from the other with numbers: exact counts over every possible hand, or equities measured on our own evaluator. Each section links to the full lesson in the <a href="/course">free OmahaSolve PLO course</a>.</p>
+
+<nav class="toc" aria-label="Contents"><b>In this guide</b><ol>
+<li><a href="#same">What does not change</a></li>
+<li><a href="#deal">What one extra card deals you</a></li>
+<li><a href="#rerank">Starting hands: a re-ranking, not just tighter</a></li>
+<li><a href="#ranges">Opening ranges by seat</a></li>
+<li><a href="#flop">After the flop: everybody has more</a></li>
+<li><a href="#draws">Made hands, draws and bluffs</a></li>
+<li><a href="#faq">PLO5 questions</a></li>
+</ol></nav>
+
+<h2 id="same">What does not change</h2>
+<ul>
+<li><b>The rule.</b> Your hand is exactly two of your own cards and exactly three from the board. Five cards in your hand does not let you use three of them. This is the most common beginner error in the game.</li>
+<li><b>The pot-limit arithmetic.</b> With blinds of 0.5 and 1 and 100bb stacks, an open is 3.5, a pot 3-bet is 12 and a pot 4-bet is 37.5. The stack-to-pot ratios of 11, 3.5 and 0.8, the commit price and the minimum defence frequencies are identical. None of it knows how many cards you hold.</li>
+<li><b>Position, blockers, hand reading, rake, tilt and bankroll.</b> They are all unchanged.</li>
+</ul>
+<p>There is exactly one structural change. A four-card hand contains 6 two-card combinations, and a five-card hand contains 10. Every player at the table has two thirds more ways to make a hand from the same board. <a href="/course/five-card-what-changes">Lesson: one extra card, and what it does not change</a>.</p>
+
+<h2 id="deal">What one extra card deals you</h2>
+<div class="tscroll"><table><thead><tr><th>You are dealt</th><th>Four-card Omaha</th><th>Five-card Omaha</th></tr></thead><tbody>
+<tr><td>Possible starting hands</td><td>270,725</td><td>2,598,960</td></tr>
+<tr><td>A pair of aces</td><td>2.571% (1 in 39)</td><td>4.168% (1 in 24)</td></tr>
+<tr><td>At least one pair</td><td>32.4%</td><td>49.3%</td></tr>
+<tr><td>A pocket pair flops a set</td><td>12.23%</td><td>12.49%</td></tr>
+</tbody></table></div>
+<p>Aces arrive about 1.6 times as often, and half of all hands contain a pair, so a pair on its own means even less than before. A set arrives at almost the same rate, but what it is worth once you flop it falls a great deal.</p>
+
+<h2 id="rerank">Starting hands: a re-ranking, not just tighter</h2>
+<p>"Play tighter" is not advice. The useful question is which hands, and by how much. Here are the same shapes measured twice, with four cards and then with a natural fifth, each against a random hand of the same size (1,000,000 deals per hand):</p>
+<div class="tscroll"><table><thead><tr><th>Hand</th><th>Four cards</th><th>Five cards</th><th>Change</th></tr></thead><tbody>
+<tr><td>Aces with broadway, double-suited <code>As Ad Ks Qd (+Jh)</code></td><td>69%</td><td>64%</td><td>&minus;5.0</td></tr>
+<tr><td>Kings with broadway, double-suited <code>Ks Kd Qs Jd (+Th)</code></td><td>67%</td><td>62%</td><td>&minus;5.0</td></tr>
+<tr><td>Aces with rags <code>As Ad 7h 4c (+2d)</code></td><td>63%</td><td>57%</td><td>&minus;6.5</td></tr>
+<tr><td>Connected broadway <code>As Ks Qh Jh (+Td)</code></td><td>61%</td><td>60%</td><td>&minus;1.3</td></tr>
+<tr><td>Middle rundown <code>Jh Th 9c 8c (+7d)</code></td><td>55.7%</td><td>54.5%</td><td>&minus;1.2</td></tr>
+<tr><td>Low rundown <code>9c 8c 7d 6d (+5h)</code></td><td>51%</td><td>50%</td><td>&minus;1.3</td></tr>
+</tbody></table></div>
+<p>Hands built around a pair lose five to six and a half points. Hands built around connection lose about 1.2. <b>Pairs lose roughly four times as much</b>, so big pairs drop several places and connected hands rise past them. A pair wastes the extra card: two of your cards are already spoken for in one combination, while a connected hand turns the fifth card into new straight and two-pair combinations. <a href="/course/five-card-starting-hands">Lesson: which hands move, and by how much</a>.</p>
+
+<h2 id="ranges">Opening ranges by seat</h2>
+<p>The share of hands you open from each seat is set by position, stack depth and rake, and none of those knows how many cards you hold. So the four-card frequencies carry over: about 17.6% under the gun, 22.3% from the hijack, 30.5% from the cutoff and 48.6% on the button. What changes is <b>which hands fill that share</b>. Two families fall furthest:</p>
+<ul>
+<li><b>Two pair, double-suited</b> (such as <code>Kd Ks Qd Qs Jd</code>) goes from the top 0.5% of four-card hands to the top 3.9% of five-card hands, losing 8.4 points of equity.</li>
+<li><b>Aces and kings, double-suited</b>, the strongest family with four cards, falls to the top 1.3%, losing 8.2 points.</li>
+</ul>
+<p>The full chart for every family and seat is on the <a href="/plo5-preflop-ranges">PLO5 starting hand chart</a>. It is built, not solved: equities are measured, and the seat shares are carried across from the solved four-card game. <a href="/course/five-card-opening-ranges">Lesson: opening ranges, family by family</a>.</p>
+
+<h2 id="flop">After the flop: everybody has more</h2>
+<p>These exact counts cover every holding an opponent can have on three flops: 211,876 four-card holdings and 1,906,884 five-card holdings.</p>
+<div class="tscroll"><table><thead><tr><th>Flop</th><th>Two pair or better (4 → 5 cards)</th><th>Straight or better (4 → 5 cards)</th><th>Holds the nuts (4 → 5 cards)</th></tr></thead><tbody>
+<tr><td>Dry rainbow <code>Ks 7d 2c</code></td><td>14.9% → 22.4%</td><td>0% → 0%</td><td>1.487% → 2.442%</td></tr>
+<tr><td>Wet two-tone <code>Js 9h 8s</code></td><td>27.4% → 39.7%</td><td>13.1% → 19.5%</td><td>7.153% → 11.158%</td></tr>
+<tr><td>Monotone <code>Qs 8s 3s</code></td><td>32.2% → 46.1%</td><td>18.0% → 26.7%</td><td>0.510% → 0.850%</td></tr>
+</tbody></table></div>
+<p>Across all three flops the ratio is about the same: somebody holds the nuts <b>about 1.6 times as often</b> in five-card Omaha, so second-best hands are punished 1.6 times as often. Every other adjustment follows from that ratio. On the wet flop, 91.4% of five-card hands hold at least a pair, so "he might have a pair" carries no information at all. <a href="/course/five-card-everybody-has-more">Lesson: everybody has more</a>.</p>
+
+<h2 id="draws">Made hands, draws and bluffs</h2>
+<ul>
+<li><b>Made hands are worth less.</b> On <code>Js 9h 8s</code>, 39.7% of five-card hands have two pair or better, so two pair is the baseline rather than a hand. Top set still needs to move fast, and faster than in four-card Omaha.</li>
+<li><b>Draws look bigger than they are.</b> <code>Kc Qc 7d 6d 5h</code> on <code>Js 9h 8s</code> has a 13-card wrap, against 8 outs without the five. But only 3 of those 13 cards make the best straight. The draw grew and the useful part of it did not.</li>
+<li><b>Draw to the nuts.</b> <code>As Ks Qc 7d 6d</code> on the same flop has 15 improving cards, and 8 of them make the nuts. The second-best flush draw <code>Ks Qs 4d 3d 2h</code> gets there on 12 cards, but only 4 of them put it in front.</li>
+<li><b>Bluffing falls a long way.</b> When most of the field has a pair or better and the nuts are out 1.6 times as often, fewer bets make a better hand fold.</li>
+</ul>
+<p><a href="/course/five-card-made-hands-and-bluffs">Lesson: made hands, draws and the death of the bluff</a>, then <a href="/course/five-card-what-transfers">what transfers and what does not</a>. Six-card Omaha runs the same argument again from a higher starting point: see the <a href="/6-card-omaha-strategy">6-card Omaha strategy guide</a>. To test any five-card hands against each other on any board, use the <a href="/plo-equity-calculator">PLO equity calculator</a>.</p>
+
+<h2 id="faq">PLO5 questions</h2>
+<h3>Should you play tighter in 5-card Omaha?</h3>
+<p>Not across the board. Open about the same share of hands from each seat as in four-card Omaha, but change which hands they are. Pair-based hands lose five to six and a half points of equity and connected hands only about 1.2, so connected hands move up the ranking and big pairs move down.</p>
+<h3>How often are you dealt aces in PLO5?</h3>
+<p>4.168% of five-card hands contain a pair of aces, about one hand in 24. In four-card Omaha it is 2.571%, about one in 39.</p>
+<h3>Is two pair good in 5-card Omaha?</h3>
+<p>Rarely on a connected board. On Js 9h 8s, 39.7% of five-card hands already have two pair or better, so two pair there is closer to the baseline than to a strong hand.</p>
+<h3>How many cards do you use in PLO5?</h3>
+<p>Exactly two of your five hole cards and exactly three from the board, the same rule as in every form of Omaha.</p>
+<h3>Are PLO5 preflop charts solved?</h3>
+<p>Ours are not, and we say so. The equities are measured on our own evaluator, and the share opened from each seat is carried across from the solved four-card game. That is an assumption to argue with, and the chart page explains it.</p>
+
+</main>
+<footer><a href="/course">Course</a><a href="/6-card-omaha-strategy">6-card omaha strategy</a><a href="/how-to-play-pot-limit-omaha">How to play plo</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/support">Contact</a>
+<p>&copy; OmahaSolve. Poker training for education. Play responsibly; 18+ only where gambling is legal.</p></footer>
+</div>
+</body>
+</html>

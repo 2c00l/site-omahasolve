@@ -1,5 +1,5 @@
 const __SEO = {path: location.pathname.replace(/\.html$/, "").replace(/\/$/, ""), title: document.title};
-const GUIDE_OF = {"six-card-": ["/6-card-omaha-strategy", "6-Card Omaha Strategy: The Complete PLO6 Guide"]};
+const GUIDE_OF = {"five-card-": ["/5-card-omaha-strategy", "5-Card Omaha Strategy: The Complete PLO5 Guide"], "six-card-": ["/6-card-omaha-strategy", "6-Card Omaha Strategy: The Complete PLO6 Guide"], "exactly-two": ["/how-to-play-pot-limit-omaha", "How to Play Pot Limit Omaha: Beginner's Guide"], "read-your-hand": ["/how-to-play-pot-limit-omaha", "How to Play Pot Limit Omaha: Beginner's Guide"], "pot-limit-betting": ["/how-to-play-pot-limit-omaha", "How to Play Pot Limit Omaha: Beginner's Guide"], "plo-vs-holdem": ["/how-to-play-pot-limit-omaha", "How to Play Pot Limit Omaha: Beginner's Guide"], "equities-run-close": ["/how-to-play-pot-limit-omaha", "How to Play Pot Limit Omaha: Beginner's Guide"], "the-nuts": ["/how-to-play-pot-limit-omaha", "How to Play Pot Limit Omaha: Beginner's Guide"], "hand-anatomy": ["/how-to-play-pot-limit-omaha", "How to Play Pot Limit Omaha: Beginner's Guide"]};
 
 "use strict";
 /* ---------- tiny helpers ---------- */
