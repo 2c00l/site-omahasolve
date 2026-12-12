@@ -40,7 +40,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
       <a class="hlink" href="/plo-starting-hands">Starting hands</a>
       <a class="hlink" href="/plo-equity-calculator" aria-current="page">Equity calculator</a>
       <a class="hlink" href="/course">Course</a>
-      <a class="hlink solid" href="/course">Open the trainer</a>
+      <a class="hlink solid" href="/course">Free course</a>
       <button id="theme-toggle" type="button" aria-label="Switch between light and dark" title="Light or dark">&#9789;</button>
     </nav>
   </div>
@@ -141,8 +141,8 @@ examples below were all computed by this calculator, with the same settings it u
 <p>The course covers what to do with these numbers: <a href="/course/equities-run-close">why
 equities run close</a>, <a href="/course/counting-outs">counting outs in Omaha</a> and
 <a href="/course/equity-is-not-money">why equity is not money</a>. Five-card and six-card
-starting hands are measured on the same engine on the <a href="/course">PLO5</a>
-and <a href="/course">PLO6</a> pages, and the <a href="/course">trainer</a> grades
+starting hands are measured on the same engine on the <a href="/plo5-preflop-ranges">PLO5</a>
+and <a href="/plo6-preflop-ranges">PLO6</a> pages, and the <a href="/course">trainer</a> grades
 your decisions in real hands.</p>
 
 <section class="faq"><h2>Questions</h2><h3>Does the calculator work for five-card and six-card Omaha?</h3><p>Yes. Choose 5 or 6 cards per hand and it applies the same rule as four-card Omaha: exactly two cards from the hand and exactly three from the board.</p><h3>Is the result exact?</h3><p>Whenever every hand is known, yes: it deals every remaining board once, which covers every combination of hands and boards the form accepts. A hand entered as random is sampled instead, and the result states the number of deals and the standard error.</p><h3>How many hands can I compare?</h3><p>Two to four, all with the same number of cards, before the flop or on a flop, turn or river.</p><h3>What does equity mean in PLO?</h3><p>A hand's share of the pot if all the money went in now and the rest of the board was dealt, with split pots shared. The equities of all the hands add up to 100%.</p></section>
@@ -155,8 +155,8 @@ Sampled results use a fixed seed, so the same question always gets the same answ
 <footer class="sitefoot"><div class="in">
   <a href="/plo-starting-hands">PLO starting hands</a> &middot;
   <a href="/plo-equity-calculator">PLO equity calculator</a> &middot;
-  <a href="/course">PLO5 preflop ranges</a> &middot;
-  <a href="/course">PLO6 preflop ranges</a> &middot;
+  <a href="/plo5-preflop-ranges">PLO5 preflop ranges</a> &middot;
+  <a href="/plo6-preflop-ranges">PLO6 preflop ranges</a> &middot;
   <a href="/course">PLO trainer</a> &middot;
   <a href="/course">PLO solver</a> &middot;
   <a href="/course">PLO course</a> &middot;
@@ -167,6 +167,5 @@ Sampled results use a fixed seed, so the same question always gets the same answ
 </div></footer>
 <script src="/static/equity-local.js"></script>
 <script src="/static/tools.js?v=1a3184" defer></script>
-<script defer src="/static/monetise.js"></script>
 </body>
 </html>

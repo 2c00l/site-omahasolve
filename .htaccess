@@ -2,18 +2,33 @@ DirectoryIndex index.html
 DirectorySlash Off
 RewriteEngine On
 RewriteBase /
-# www -> bare domain
-RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
-RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+# one canonical host: https, no www, in a single hop
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://omahasolve.com%{REQUEST_URI} [L,R=301]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://omahasolve.com%{REQUEST_URI} [L,R=301]
+# retired app pages: their link equity goes to the closest page that still exists
+RewriteRule ^plo-solver(/.*)?$ /plo-equity-calculator [L,R=301]
+RewriteRule ^(?:trainer|play|analyse|plo-solver|learn|corpus)(/.*)?$ /course [L,R=301]
+# /index.html and /course/index.html -> the folder URL
+RewriteCond %{THE_REQUEST} \s/(?:(.*)/)?index(?:\.html)?[\s?]
+RewriteRule ^ /%1 [L,R=301]
+# /page.html -> /page (the site-verification files stay as they are)
+RewriteCond %{REQUEST_URI} !^/google[0-9a-f]+\.html$
+RewriteCond %{THE_REQUEST} \s/([^?\s]+)\.html[\s?]
+RewriteRule ^ /%1 [L,R=301]
+# /page/ -> /page
+RewriteRule ^(.+)/$ /$1 [L,R=301]
 # clean URLs: /course/slug serves course/slug.html
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME}.html -f
-RewriteRule ^(.+?)/?$ $1.html [L]
+RewriteRule ^(.+)$ $1.html [L]
 # folders: /about serves about/index.html
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteCond %{REQUEST_FILENAME}/index.html -f
-RewriteRule ^(.+?)/?$ $1/index.html [L]
-# anything else: the 404 page (ErrorDocument is not allowed on this host)
+RewriteRule ^(.+)$ $1/index.html [L]
+# anything else is a real 404, not a 200 that Google reports as a soft 404
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^ 404.html [L]
+RewriteRule ^ - [R=404,L]

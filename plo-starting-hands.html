@@ -40,7 +40,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
       <a class="hlink" href="/plo-starting-hands" aria-current="page">Starting hands</a>
       <a class="hlink" href="/plo-equity-calculator">Equity calculator</a>
       <a class="hlink" href="/course">Course</a>
-      <a class="hlink solid" href="/course">Open the trainer</a>
+      <a class="hlink solid" href="/course">Free course</a>
       <button id="theme-toggle" type="button" aria-label="Switch between light and dark" title="Light or dark">&#9789;</button>
     </nav>
   </div>
@@ -218,8 +218,8 @@ works through the difference:</p>
 <div class="links"><a href="/course/hand-families">The hand families</a><a href="/course/suits-and-danglers">Suits and the dangler tax</a><a href="/course/hand-anatomy">Four cards that work together</a><a href="/course/pretty-trash">Pretty trash, ugly gold</a><a href="/course/aces-are-not-one-hand">Aces are not one hand</a><a href="/course/preflop-numbers">The deal: what you get, and how often</a><a href="/course/danglers-and-lonely-suits">The dangler and the lonely suit</a><a href="/course/low-rundowns">Low rundowns and the bottom end</a></div>
 <p style="margin-top:18px">To put any of these hands against each other, or on a board, use the
 <a href="/plo-equity-calculator">PLO equity calculator</a>. Five-card and six-card Omaha have
-their own measured tables: <a href="/course">PLO5</a> and
-<a href="/course">PLO6</a>. To have your own preflop decisions marked, play in the
+their own measured tables: <a href="/plo5-preflop-ranges">PLO5</a> and
+<a href="/plo6-preflop-ranges">PLO6</a>. To have your own preflop decisions marked, play in the
 <a href="/course">trainer</a>.</p>
 
 <section class="faq"><h2>Questions</h2><h3>What is the best starting hand in PLO?</h3><p>Against one random hand, <span class="hand"><span class="pc s sm" data-rank="A" data-pip="♠" role="img" aria-label="Ace of spades"></span><span class="pc h sm" data-rank="A" data-pip="♥" role="img" aria-label="Ace of hearts"></span><span class="pc s sm" data-rank="T" data-pip="♠" role="img" aria-label="Ten of spades"></span><span class="pc h sm" data-rank="T" data-pip="♥" role="img" aria-label="Ten of hearts"></span></span>, aces and tens double-suited, at 71.5%, then aces and jacks double-suited (71.2%) and aces and queens double-suited (70.9%). Aces and kings double-suited measures 70.6% and ranks 6th of 16,432.</p><h3>How many starting hands are there in Pot Limit Omaha?</h3><p>270,725: every way to take four cards from 52. Relabel the suits and 16,432 of them are genuinely different: <span class="hand"><span class="pc s sm" data-rank="A" data-pip="♠" role="img" aria-label="Ace of spades"></span><span class="pc h sm" data-rank="A" data-pip="♥" role="img" aria-label="Ace of hearts"></span><span class="pc s sm" data-rank="K" data-pip="♠" role="img" aria-label="King of spades"></span><span class="pc h sm" data-rank="K" data-pip="♥" role="img" aria-label="King of hearts"></span></span> and <span class="hand"><span class="pc d sm" data-rank="A" data-pip="♦" role="img" aria-label="Ace of diamonds"></span><span class="pc c sm" data-rank="A" data-pip="♣" role="img" aria-label="Ace of clubs"></span><span class="pc d sm" data-rank="K" data-pip="♦" role="img" aria-label="King of diamonds"></span><span class="pc c sm" data-rank="K" data-pip="♣" role="img" aria-label="King of clubs"></span></span> are the same hand.</p><h3>How much is a double-suited hand worth?</h3><p>On the same ranks, about three points of equity per suit: K-Q-J-T is 52.8% rainbow, 56.1% single-suited and 59.0% double-suited against a random hand. Double-suited hands are 13.5% of all hands dealt, about 1 in 7.</p><h3>How often are you dealt aces in PLO?</h3><p>6,961 of the 270,725 hands hold at least two aces: 2.6%, about 1 in 39.</p><h3>Is this a PLO preflop chart?</h3><p>No. It ranks hands by all-in equity, measured on our own engine. Which hands to play from which seat also depends on position, stack depth and the other players, which equity against a random hand does not capture. The course's preflop modules cover that side.</p></section>
@@ -234,8 +234,8 @@ against our solver's five-card evaluator on all 2,598,960 five-card hands. Built
 <footer class="sitefoot"><div class="in">
   <a href="/plo-starting-hands">PLO starting hands</a> &middot;
   <a href="/plo-equity-calculator">PLO equity calculator</a> &middot;
-  <a href="/course">PLO5 preflop ranges</a> &middot;
-  <a href="/course">PLO6 preflop ranges</a> &middot;
+  <a href="/plo5-preflop-ranges">PLO5 preflop ranges</a> &middot;
+  <a href="/plo6-preflop-ranges">PLO6 preflop ranges</a> &middot;
   <a href="/course">PLO trainer</a> &middot;
   <a href="/course">PLO solver</a> &middot;
   <a href="/course">PLO course</a> &middot;
@@ -246,6 +246,5 @@ against our solver's five-card evaluator on all 2,598,960 five-card hands. Built
 </div></footer>
 <script src="/static/equity-local.js"></script>
 <script src="/static/tools.js?v=1a3184" defer></script>
-<script defer src="/static/monetise.js"></script>
 </body>
 </html>

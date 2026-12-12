@@ -1,3 +1,5 @@
+const __SEO = {path: location.pathname.replace(/\.html$/, "").replace(/\/$/, ""), title: document.title};
+const GUIDE_OF = {"six-card-": ["/6-card-omaha-strategy", "6-Card Omaha Strategy: The Complete PLO6 Guide"]};
 
 "use strict";
 /* ---------- tiny helpers ---------- */
@@ -281,7 +283,7 @@ function renderHome(){
     <div class="navbtns">
       <a class="cta" href="${cont ? lessonUrl(cont) : lessonUrl(Object.keys(LESSONS)[0])}">
         ${cp.done ? "Continue: " + LESSONS[cont || Object.keys(LESSONS)[0]].title : "Start with lesson 1"} &rarr;</a>
-      <a class="btnlink" href="/">Practise in the trainer</a>
+      <a class="btnlink" href="/#tools">Free tools</a>
     </div>
     </div>
   </div>`));
@@ -554,8 +556,8 @@ function moduleSignpost(L, M){
       <div class="spk">That is the last lesson</div>
       <p>You have reached the end of the course. The
       <a href="/course">module list</a> shows what you have completed, and the
-      trainer is where the rest of it gets tested.</p>
-      <a class="cta" href="/">Open the trainer</a></div>`);
+      strategy guides and free tools put it to work.</p>
+      <a class="cta" href="/#tools">Try the free tools</a></div>`);
   }
   const nextMod = LESSONS[L.next].mod;
   if (nextMod === L.mod) return null;
@@ -572,9 +574,7 @@ function moduleSignpost(L, M){
 
 /* Every lesson gets an exit into the product. */
 function practiseLink(){
-  return el(`<p class="practise"><a href="/">Practise this against the solver
-    &rarr;</a> The trainer deals four-card Omaha and grades every decision
-    against a solved spot.</p>`);
+  return el(`<p class="practise"><a href="/plo-equity-calculator">Check the numbers yourself &rarr;</a> The free PLO equity calculator runs four, five or six-card hands against each other on any board.</p>`);
 }
 /* == signposts end == */
 
@@ -592,8 +592,10 @@ function renderLesson(id){
     <span>Module ${M.n} &middot; ${M.title}</span><span class="dot">&#9679;</span>
     <span>Lesson ${idx} of ${sibs.length}</span></div>`));
   app.append(el(`<h1>${L.title}</h1>`));
+  { const gp = Object.keys(GUIDE_OF).find(p => (SLUG_OF[id] || "").startsWith(p));
+    if (gp) app.append(el(`<p class="guide-link" style="font-size:14px;margin:4px 0 14px">Part of the <a href="${GUIDE_OF[gp][0]}">${GUIDE_OF[gp][1]}</a></p>`)); }
   /* the document does not reload any more, so the title has to keep up */
-  document.title = L.title + " \u00b7 The OmahaSolve PLO Course";
+  document.title = lessonUrl(id) === __SEO.path ? __SEO.title : L.title + " \u00b7 OmahaSolve";
 
   const blockStart = app.children.length;
   _glossSeen = new Set();      /* first use of each term, per lesson */

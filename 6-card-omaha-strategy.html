@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6-Card Omaha Strategy: The Complete PLO6 Guide · OmahaSolve</title>
+<meta name="description" content="6-card Omaha (PLO6) strategy built on exact counts: which starting hands to play, what to 3-bet, and why bluffing barely works when every hand has 15 combinations.">
+<link rel="canonical" href="https://omahasolve.com/6-card-omaha-strategy">
+<meta property="og:type" content="article">
+<meta property="og:title" content="6-Card Omaha Strategy: The Complete PLO6 Guide">
+<meta property="og:description" content="6-card Omaha (PLO6) strategy built on exact counts: which starting hands to play, what to 3-bet, and why bluffing barely works when every hand has 15 combinations.">
+<meta property="og:url" content="https://omahasolve.com/6-card-omaha-strategy">
+<meta property="og:image" content="https://omahasolve.com/static/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "6-Card Omaha Strategy: The Complete PLO6 Guide", "description": "6-card Omaha (PLO6) strategy built on exact counts: which starting hands to play, what to 3-bet, and why bluffing barely works when every hand has 15 combinations.", "url": "https://omahasolve.com/6-card-omaha-strategy", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "inLanguage": "en-GB", "image": "https://omahasolve.com/static/og.png", "author": {"@type": "Organization", "name": "OmahaSolve", "url": "https://omahasolve.com/"}, "publisher": {"@type": "Organization", "name": "OmahaSolve", "url": "https://omahasolve.com/", "logo": {"@type": "ImageObject", "url": "https://omahasolve.com/static/apple-touch-icon.png"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OmahaSolve", "item": "https://omahasolve.com/"}, {"@type": "ListItem", "position": 2, "name": "6-card Omaha strategy", "item": "https://omahasolve.com/6-card-omaha-strategy"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is 6-card Omaha harder than regular PLO?", "acceptedAnswer": {"@type": "Answer", "text": "It is less forgiving of second-best hands. A six-card hand holds the nuts on the flop about 2.3 times as often as a four-card hand, so hands that are good but not the best lose more often and lose bigger pots. The edge between good and average players is smaller than in four-card PLO."}}, {"@type": "Question", "name": "How often are you dealt aces in 6-card Omaha?", "acceptedAnswer": {"@type": "Answer", "text": "6.1% of six-card hands contain a pair of aces, about one hand in sixteen. In four-card Omaha it is about one in 39."}}, {"@type": "Question", "name": "Should you play tighter in PLO6?", "acceptedAnswer": {"@type": "Answer", "text": "At the bottom of your range, yes: marginal hands lose many places because hands are packed closer together. At the top, play differently rather than tighter: fewer hands built on pairs, more built on nut potential. Each seat opens about the same share of hands as in four-card Omaha."}}, {"@type": "Question", "name": "Can you bluff in 6-card Omaha?", "acceptedAnswer": {"@type": "Answer", "text": "Rarely. On a connected flop such as Js 9h 8s, more than half of all six-card holdings already have two pair or better, so a bet rarely makes a better hand fold. Value betting strong hands is where the money is."}}, {"@type": "Question", "name": "How many cards do you use in 6-card Omaha?", "acceptedAnswer": {"@type": "Answer", "text": "Exactly two of your six hole cards and exactly three from the board, as in every form of Omaha."}}]}</script>
+<style>
+:root{--paper:#f6f3ec;--surface:#fffdf9;--ink:#15191c;--muted:#6b7680;--line:#e2dcd0;--felt:#0e5c41;--felt-ink:#0a4831;--felt-wash:#e6f1ec}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.65 Inter,system-ui,sans-serif}
+a{color:var(--felt)}.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.logo{font:700 21px Fraunces,Georgia,serif;color:var(--ink);text-decoration:none;display:flex;gap:9px;align-items:center}.logo img{width:28px;height:28px}
+nav a{margin-left:18px;text-decoration:none;color:var(--ink);font-weight:500}
+.crumbs{font-size:14px;color:var(--muted)}.crumbs a{color:var(--muted)}
+h1{font:700 clamp(30px,4.4vw,44px)/1.12 Fraunces,Georgia,serif;margin:10px 0 16px}
+h2{font:700 26px/1.25 Fraunces,Georgia,serif;margin:36px 0 10px}h3{font:600 19px/1.35 Fraunces,Georgia,serif;margin:22px 0 6px}
+code{background:var(--felt-wash);padding:1px 5px;border-radius:4px;font-size:.92em}
+.tscroll{overflow-x:auto;margin:16px 0;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{background:#efeadf;font-weight:600}
+.g-always{background:#0e5c41;color:#fff;font-weight:600}.g-raise{background:#7fbf9f}.g-call{background:#f1d58a}.g-fold{background:#efe9e2;color:#8a8f94}
+.toc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 20px;margin:20px 0}.toc ol{margin:6px 0 0;padding-left:20px}
+ul li,ol li{margin:5px 0}h2[id]{scroll-margin-top:16px}
+.next{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:36px 0}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:24px 0 40px;color:var(--muted);font-size:14px}footer a{color:var(--muted);margin-right:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="logo" href="/"><img src="/static/icon.svg" alt="">OmahaSolve</a>
+<nav><a href="/course">Course</a><a href="/plo-equity-calculator">PLO equity calculator</a></nav></header>
+<p class="crumbs"><a href="/">Home</a> › 6-card Omaha strategy</p>
+<main>
+<h1>6-Card Omaha Strategy: the complete PLO6 guide</h1>
+<p>Six-card Omaha looks like four-card Omaha with two extra cards. It plays like a different game, and most of what goes wrong for a four-card player comes from not knowing how far the numbers have moved. This guide gives those numbers. Every figure here is either an exact count over all possible hands or a measurement on our own evaluator, and each section links to the full lesson in the <a href="/course">free OmahaSolve PLO course</a>.</p>
+
+<nav class="toc" aria-label="Contents"><b>In this guide</b><ol>
+<li><a href="#rules">The one rule that does not change</a></li>
+<li><a href="#deal">What six cards actually deals you</a></li>
+<li><a href="#preflop">Which starting hands to play</a></li>
+<li><a href="#3bet">3-betting and 4-betting</a></li>
+<li><a href="#postflop">After the flop: nobody folds</a></li>
+<li><a href="#edge">Where the edge is</a></li>
+<li><a href="#faq">PLO6 questions</a></li>
+</ol></nav>
+
+<h2 id="rules">The one rule that does not change</h2>
+<p>Your final hand is exactly two of your own cards and exactly three from the board, in every member of the Omaha family. Six cards in your hand does not let you use three of them. It gives you more pairs of cards to choose from:</p>
+<div class="tscroll"><table><thead><tr><th>Game</th><th>Cards dealt</th><th>Two-card combinations</th><th>Possible starting hands</th></tr></thead><tbody>
+<tr><td>PLO (four-card)</td><td>4</td><td>6</td><td>270,725</td></tr>
+<tr><td>PLO5</td><td>5</td><td>10</td><td>2,598,960</td></tr>
+<tr><td>PLO6</td><td>6</td><td>15</td><td>20,358,520</td></tr>
+</tbody></table></div>
+<p>Every one of those fifteen combinations is a separate chance to make a hand, and every opponent has fifteen too. Everything else in this guide follows from that count. More combinations per hand means more hands connect with any flop. That means the best possible hand is out there more often, and second-best hands get punished more often. The pot-limit betting maths, the outs table and the value of position are all unchanged. What changes is which hands clear the thresholds. <a href="/course/six-card-combinations">Lesson: fifteen combinations</a>.</p>
+
+<h2 id="deal">What six cards actually deals you</h2>
+<p>These are exact counts, not simulations, and they are further from four-card intuition than most players expect.</p>
+<div class="tscroll"><table><thead><tr><th>You are dealt</th><th>Four-card Omaha</th><th>Six-card Omaha</th></tr></thead><tbody>
+<tr><td>A pair of aces</td><td>about 1 hand in 39</td><td>about 1 hand in 16 (6.1%)</td></tr>
+<tr><td>At least one pair</td><td>32.4%</td><td>65.5%</td></tr>
+<tr><td>Double-suited or better</td><td>13.5%</td><td>79.5%</td></tr>
+<tr><td>A pocket pair flops a set</td><td>12.23%</td><td>12.75%</td></tr>
+</tbody></table></div>
+<p>Read the first three rows as a warning. Anything you are dealt most of the time is not a reason to play a hand. In PLO6 a pair, two suits and some connection are all normal. What still separates hands is whether those features point at <b>the nuts</b>. Aces arriving once every sixteen hands are a routine holding, not an event, and need to be played like one. <a href="/course/six-card-what-you-are-dealt">Lesson: what the deal gives you</a>.</p>
+
+<h2 id="preflop">Which starting hands to play</h2>
+<p>Nobody has published a solved six-card preflop strategy, and this guide does not pretend otherwise. Our <a href="/plo6-preflop-ranges">PLO6 starting hand chart</a> is built rather than solved. Each hand family is measured against random six-card hands, turned into a percentile, then mapped onto the per-seat opening frequencies of the solved four-card game. The last step is an assumption. It says a good PLO6 player opens about the same share of hands from each seat as a good four-card player.</p>
+<div class="tscroll"><table><thead><tr><th>Seat (six-max, 100bb)</th><th>Share of hands to open</th></tr></thead><tbody>
+<tr><td>Under the gun</td><td>about 18%</td></tr><tr><td>Hijack</td><td>about 22%</td></tr><tr><td>Cutoff</td><td>about 31%</td></tr>
+<tr><td>Button</td><td>about 49%</td></tr><tr><td>Small blind</td><td>about 34%</td></tr>
+</tbody></table></div>
+<p>The share per seat barely changes. Which hands fill it changes a lot:</p>
+<ul>
+<li><b>Pairs fall.</b> A double-suited double pair such as <code>Ks Kh 8s 8h 4d 4c</code> is in the top 0.5% of four-card hands but only the top 9.0% of six-card hands. It loses 11.6 points of equity; only aces-and-kings families lose more. Its value is sets and full houses, and everybody else now makes more of everything too.</li>
+<li><b>Nut potential holds up.</b> Among premium double-suited families, aces with connectors, broadway rundowns and aces with broadway hold their place best. All three are built on making the nuts rather than on a pair.</li>
+<li><b>The middle of the range collapses.</b> A low double-suited rundown gives up only 4.2 points of equity but falls from the top 57.5% of hands to the top 83.9%. When every hand is packed closer together, a small equity loss costs a lot of places.</li>
+</ul>
+<p>So "play tighter" is only half right. At the bottom of your range, yes, because marginal hands fall out. At the top the answer is not tighter but different: <b>fewer pairs, more nut potential</b>. Equity tables also undersell nut-suited aces and high rundowns, because they win big pots and lose small ones. Where the chart puts one on a boundary, open it. <a href="/course/six-card-opening-ranges">Lesson: opening ranges and how they were built</a>.</p>
+
+<h2 id="3bet">3-betting and 4-betting</h2>
+<p>The pot-limit arithmetic is identical in every version of Omaha. With blinds of 0.5 and 1 and 100bb stacks, an open is 3.5, a pot 3-bet is 12 and a pot 4-bet is 37.5. Those leave stack-to-pot ratios of 11, 3.5 and 0.8. What has changed is the value of each hand. These are the equity points each hand loses against one random hand of the same size when the game goes from four cards to six:</p>
+<div class="tscroll"><table><thead><tr><th>Hand (double-suited unless stated)</th><th>Example</th><th>Points lost</th><th>In PLO6</th></tr></thead><tbody>
+<tr><td>Aces with rags</td><td><code>As Ad 7s 4d 2h 9c</code></td><td>11.7</td><td>Fold, not a 3-bet</td></tr>
+<tr><td>Double pair</td><td><code>Ks Kh 8s 8h 4d 4c</code></td><td>10.6</td><td>Call, not a 3-bet</td></tr>
+<tr><td>Kings, connected</td><td><code>Ks Kd Qs Jd Th 9c</code></td><td>7.1</td><td>3-bet in position, call out of it</td></tr>
+<tr><td>Aces, connected</td><td><code>As Ad Ks Qd Jh Tc</code></td><td>6.8</td><td>Clear 3-bet</td></tr>
+<tr><td>Broadway rundown</td><td><code>As Ks Qh Jh Td 9c</code></td><td>1.9</td><td>3-bet in position</td></tr>
+</tbody></table></div>
+<p>Every hand at the top of that table is built around a pair, and every hand at the bottom is built around connection or a nut suit. A pair is worth less when everybody holds more pairs. The nuts are worth more when second best is punished more often. Isolation also works less well, because players behind you call more with fifteen combinations each. A 4-bet narrows further still: it is aces with connection and very close to nothing else. <a href="/course/six-card-3-betting">Lesson: 3-betting, and why the list gets shorter</a>.</p>
+
+<h2 id="postflop">After the flop: nobody folds</h2>
+<p>How often does a random holding already have the best hand the flop allows? These are exact counts on a wet two-tone flop, over every possible holding:</p>
+<div class="tscroll"><table><thead><tr><th>Game</th><th>Holdings with the nuts on the flop</th></tr></thead><tbody>
+<tr><td>Four-card Omaha</td><td>7.2%</td></tr><tr><td>Five-card Omaha</td><td>11.2%</td></tr><tr><td>Six-card Omaha</td><td>15.7%</td></tr>
+</tbody></table></div>
+<p>Averaged across board textures, a six-card hand holds the nuts about <b>2.3 times as often</b> as a four-card hand. Second-best hands are punished about 2.3 times as often. Three practical consequences follow:</p>
+<ul>
+<li><b>Bluffing is close to dead.</b> On <code>Js 9h 8s</code>, 51.4% of six-card holdings already have two pair or better. A continuation bet there is mostly a donation.</li>
+<li><b>Non-nut made hands are traps.</b> On a monotone board, 35.5% of the field already holds a flush. A king-high flush is not the hand it would be in four-card Omaha.</li>
+<li><b>Value betting is the whole game.</b> The good news: if nobody folds and everybody has something, a real hand gets paid every time. The advice for playing against calling stations is close to the right default for all of PLO6.</li>
+</ul>
+<p><a href="/course/six-card-after-the-flop">Lesson: after the flop, nobody can fold</a>.</p>
+
+<h2 id="edge">Where the edge is</h2>
+<p>If bluffing barely works and second-best hands are traps, the edge comes from two places: hand selection before the flop and discipline after it. That is a smaller edge than four-card Omaha offers. Six-card games are beatable, but not by a wide margin, and it is better to know that before you sit down than to find out over a month.</p>
+<p>The six-card module is short for an honest reason. PLO6 has no principles of its own. It has the four-card principles with the dial turned further, so the best preparation is the four-card game itself. Start with <a href="/course">the full PLO course</a>, then check yourself with the <a href="/course/six-card-drill">ten-question six-card drill</a>. To put six-card hands against each other on any board, use the <a href="/plo-equity-calculator">PLO equity calculator</a>. If you also play the five-card game, the <a href="/plo5-preflop-ranges">PLO5 starting hand chart</a> was built the same way.</p>
+
+<h2 id="faq">PLO6 questions</h2>
+<h3>Is 6-card Omaha harder than regular PLO?</h3>
+<p>It is less forgiving of second-best hands. A six-card hand holds the nuts on the flop about 2.3 times as often as a four-card hand, so hands that are good but not the best lose more often and lose bigger pots. The edge between good and average players is smaller than in four-card PLO.</p>
+<h3>How often are you dealt aces in 6-card Omaha?</h3>
+<p>6.1% of six-card hands contain a pair of aces, about one hand in sixteen. In four-card Omaha it is about one in 39.</p>
+<h3>Should you play tighter in PLO6?</h3>
+<p>At the bottom of your range, yes: marginal hands lose many places because hands are packed closer together. At the top, play differently rather than tighter: fewer hands built on pairs, more built on nut potential. Each seat opens about the same share of hands as in four-card Omaha.</p>
+<h3>Can you bluff in 6-card Omaha?</h3>
+<p>Rarely. On a connected flop such as Js 9h 8s, more than half of all six-card holdings already have two pair or better, so a bet rarely makes a better hand fold. Value betting strong hands is where the money is.</p>
+<h3>How many cards do you use in 6-card Omaha?</h3>
+<p>Exactly two of your six hole cards and exactly three from the board, as in every form of Omaha.</p>
+
+</main>
+<footer><a href="/course">Course</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/support">Contact</a>
+<p>&copy; OmahaSolve. Poker training for education. Play responsibly; 18+ only where gambling is legal.</p></footer>
+</div>
+</body>
+</html>

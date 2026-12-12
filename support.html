@@ -1,108 +1,54 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Support · OmahaSolve</title>
-<meta name="description" content="Support and common questions for OmahaSolve, the solver-graded Pot Limit Omaha trainer: grading speed, Instant vs Part-solved mode, accuracy.">
+<title>About and contact · OmahaSolve</title>
+<meta name="description" content="OmahaSolve is a free Pot Limit Omaha study site: a structured course with quizzes and free calculators. Common questions and how to contact us.">
 <link rel="canonical" href="https://omahasolve.com/support">
+<meta property="og:type" content="article">
+<meta property="og:title" content="About and contact">
+<meta property="og:description" content="OmahaSolve is a free Pot Limit Omaha study site: a structured course with quizzes and free calculators. Common questions and how to contact us.">
+<meta property="og:url" content="https://omahasolve.com/support">
+<meta property="og:image" content="https://omahasolve.com/static/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="/static/favicon-96.png" sizes="96x96" type="image/png">
 <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Why does a grade say analysing?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Spots outside the pre-solved library are solved live. A spot the library does not hold yet takes several minutes, up to half an hour for some heads-up flops, and the grade lands on the card when done. Instant mode reads stored solutions only, so its grades land in seconds."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Why did the hand run out to showdown by itself?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "That is Instant mode reaching the edge of the pre-solved library. Switch the mode selector to Part-solved to play every street."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What does graded via nearest solved combo mean?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Your exact four cards were not a row in the solved range, so the closest combo by rank-in-range was used; the card shows both ranks so you can judge the match."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Are the numbers exact?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Heads-up solves are tightly converged; three-way solves are sampled estimates, and the settings help explains the accuracy trade."
-      }
-    }
-  ]
-}
-</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is OmahaSolve free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every lesson and every calculator is free, with no account and no sign-up."}}, {"@type": "Question", "name": "Is this real-money poker?", "acceptedAnswer": {"@type": "Answer", "text": "No. This is a study site: lessons, quizzes and calculators. There is no real-money play, no wagering and no prizes."}}, {"@type": "Question", "name": "Where do the numbers come from?", "acceptedAnswer": {"@type": "Answer", "text": "Equities and odds are calculated by this site's own evaluator, and each tool says how: exact enumeration where that is possible, otherwise the sample size and its error."}}, {"@type": "Question", "name": "Can I use the tools while I play online?", "acceptedAnswer": {"@type": "Answer", "text": "No. Real-time assistance breaks the rules of every major poker site and can cost you your account. Use them to study away from the table."}}, {"@type": "Question", "name": "Is my progress saved?", "acceptedAnswer": {"@type": "Answer", "text": "Lesson progress is kept in your own browser on this device. Clearing your browser data clears it."}}]}</script>
 <style>
-  body{max-width:70ch;margin:0 auto;padding:32px 20px;background:#0b1118;
-    color:#e9eef5;font:16px/1.65 -apple-system,Segoe UI,Roboto,sans-serif}
-  h1,h2{line-height:1.25} a{color:#4cc2ff} .muted{color:#9db0c3}
+:root{--paper:#f6f3ec;--surface:#fffdf9;--ink:#15191c;--muted:#6b7680;--line:#e2dcd0;--felt:#0e5c41;--felt-ink:#0a4831;--felt-wash:#e6f1ec}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.65 Inter,system-ui,sans-serif}
+a{color:var(--felt)}.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.logo{font:700 21px Fraunces,Georgia,serif;color:var(--ink);text-decoration:none;display:flex;gap:9px;align-items:center}.logo img{width:28px;height:28px}
+nav a{margin-left:18px;text-decoration:none;color:var(--ink);font-weight:500}
+.crumbs{font-size:14px;color:var(--muted)}.crumbs a{color:var(--muted)}
+h1{font:700 clamp(30px,4.4vw,44px)/1.12 Fraunces,Georgia,serif;margin:10px 0 16px}
+h2{font:700 26px/1.25 Fraunces,Georgia,serif;margin:36px 0 10px}h3{font:600 19px/1.35 Fraunces,Georgia,serif;margin:22px 0 6px}
+code{background:var(--felt-wash);padding:1px 5px;border-radius:4px;font-size:.92em}
+.tscroll{overflow-x:auto;margin:16px 0;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{background:#efeadf;font-weight:600}
+.g-always{background:#0e5c41;color:#fff;font-weight:600}.g-raise{background:#7fbf9f}.g-call{background:#f1d58a}.g-fold{background:#efe9e2;color:#8a8f94}
+.toc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 20px;margin:20px 0}.toc ol{margin:6px 0 0;padding-left:20px}
+ul li,ol li{margin:5px 0}h2[id]{scroll-margin-top:16px}
+.next{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:36px 0}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:24px 0 40px;color:var(--muted);font-size:14px}footer a{color:var(--muted);margin-right:16px}
 </style>
 </head>
 <body>
-<h1>Support</h1>
-<p>OmahaSolve is an educational Pot Limit Omaha trainer: simulated hands,
-solver-graded decisions, plain-language coaching. No real-money play, no
-wagering, no prizes.</p>
-
-<h2>Common questions</h2>
-<ul>
-  <li><b>A grade says "analysing…"</b>: spots outside the pre-solved
-  library are solved live. A spot the library does not hold yet takes
-  several minutes, up to half an hour for some heads-up flops, and the
-  grade lands on the card when done. Instant mode reads stored solutions
-  only, so its grades land in seconds.</li>
-  <li><b>The hand ran out to showdown by itself</b>: that is Instant
-  mode reaching the edge of the pre-solved library. Switch the mode
-  selector to Part-solved to play every street.</li>
-  <li><b>What does "graded via nearest solved combo" mean?</b> Your
-  exact four cards were not a row in the solved range, so the closest
-  combo by rank-in-range was used; the card shows both ranks so you can
-  judge the match.</li>
-  <li><b>Are the numbers exact?</b> Heads-up solves are tightly
-  converged; three-way solves are sampled estimates (the settings
-  <b>?</b> explains the accuracy trade).</li>
-</ul>
-
-<h2>Cancelling your subscription</h2>
-<p>Two clicks, and you never have to reach a paywall or hunt through menus to
-find it. Sign in with the account you subscribed with, then use the
-<b>Premium &middot; manage</b> button in the header, which opens your plan and
-Stripe's secure billing page. From there you can cancel, change plan or update
-your card.</p>
-<p>Cancelling stops the renewal and you keep access until the end of the period
-you have already paid for. Nothing is deleted and your stats stay where they
-are if you come back.</p>
-<p>If you cannot sign in, or the button is not where this page says it is,
-email us and we will cancel it for you. We will not make you argue with anybody
-to leave.</p>
-
-<h2>Contact</h2>
-<p>Bugs, questions, feedback:
-<a href="mailto:omahasolve-support@googlegroups.com">omahasolve-support@googlegroups.com</a>.
-Include the hand id from the review panel if it is about a specific
-grade.</p>
-
-<p class="muted"><a href="/">← back to the trainer</a> ·
-<a href="/course">PLO training guide</a> ·
-<a href="/privacy">privacy policy</a></p>
-<script defer src="/static/monetise.js"></script>
+<div class="wrap">
+<header class="top"><a class="logo" href="/"><img src="/static/icon.svg" alt="">OmahaSolve</a>
+<nav><a href="/course">PLO course</a><a href="/plo-equity-calculator">Equity calculator</a></nav></header>
+<p class="crumbs"><a href="/">Home</a> › About and contact</p>
+<main>
+<h1>About OmahaSolve and contact</h1><p>OmahaSolve is a free Pot Limit Omaha study site: a structured course of short lessons with quizzes, and calculators for the numbers behind the game. It is for learning PLO, not for gambling.</p><h2>Common questions</h2><h3>Is OmahaSolve free?</h3><p>Yes. Every lesson and every calculator is free, with no account and no sign-up.</p><h3>Is this real-money poker?</h3><p>No. This is a study site: lessons, quizzes and calculators. There is no real-money play, no wagering and no prizes.</p><h3>Where do the numbers come from?</h3><p>Equities and odds are calculated by this site&#x27;s own evaluator, and each tool says how: exact enumeration where that is possible, otherwise the sample size and its error.</p><h3>Can I use the tools while I play online?</h3><p>No. Real-time assistance breaks the rules of every major poker site and can cost you your account. Use them to study away from the table.</p><h3>Is my progress saved?</h3><p>Lesson progress is kept in your own browser on this device. Clearing your browser data clears it.</p><h2>Contact</h2><p>Found a mistake in a lesson, or have a question? Email <a href="mailto:omahasolve-support@googlegroups.com">omahasolve-support@googlegroups.com</a> and include the page address.</p>
+</main>
+<footer><a href="/course">Course</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a>
+<p>&copy; OmahaSolve. Poker training for education. Play responsibly; 18+ only where gambling is legal.</p></footer>
+</div>
 </body>
 </html>
